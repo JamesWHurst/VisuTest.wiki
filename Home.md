@@ -2,22 +2,47 @@
 
 ### Motivation
 
-Unless you have the tool you want to use in mind already, we normally start with - not a desire to run a program - but rather a task that we want to accomplish. Particularly for users who have to switch between environments, platforms, and even departments, that decision of what tool to use for the job at hand, can be non-trivial. Beyond that - there is the question of what arguments to supply, what needs to be configured, what are the configuration settings that are appropriate for this day, this department, this box - a busy user might blow an entire, stressful workday just getting to the point of actually starting to deploy an actual tool. This scenario (or, if you will - this emotional state) is one of the motivating factors behind implementing MindTh for this domain.
+The way to be assured of your forward progress on a software project is by running tests. Specifically, fully-automated unit-tests.
+
+To be effective, these tests should confirm every bit of your application's functionality that is important to it's success. That is - everything that is listed in your Requirements document. To be efficient, each unit-test should, ideally, test one thing. This way you can identify quickly what is not working simply by which unit-test stopped working.
+
+To work as planned, these tests should be easy to run, and ideally should run automatically. "Automatically" in the sense that
+1. There are no manual setup steps required. The unit-tests do their own setup and teardown.
+2. They are executed automatically everyday, or even with each check-in of the source-code.
+
+If certain of the unit-tests require manual effort to setup and run, then it will inevitably happen that someone will put it off. If this cannot be avoided, then separate your unit-tests into categories: the lightweight, automatic tests, and those which need to be manually run.
+
+There is a further consideration - one which especially arises in the context of automated unit-tests: these should be kept to the minimum that you need to guarantee the functionality works. And not more. Otherwise, your testing regime is adding further burden to your team, and dragging you downward. Test to crucial functionality, not for implementation details (with exceptions - to be covered in a blog article).
+
+And this brings us to UI (User-Interface) tests. Historically these are done manually, and can be quite tedious. It is not rare that this effort burns up the bulk of a project's testing resources. Why? Because it's harder to automate.
+
+The objective of VisuTest, is to simplify your DevOps work by enabling more comprehensive UX unit-test design. It does not improve UI testing - it makes it possible. To my knowledge there is no other solution for this problem-space.
+
 
 ### What
 
-MindTh is a desktop application into which you simply say what you want, by entering it in Plain English. No - it's not a Siri. Voice-recognition is on the to-do list, but I've not wanted to be distracted by the unique ambiguity-resolution issues that that entails. The intent is for MindTh to understand your need, and respond. You can give it trivial commands ("Shut down at 3pm every day."), or something a little more interesting ("Setup this box to be like our standard mobile-app dev-box."). Depending upon the response that your request calls for, MindTh can respond with a textual answer, or it may present you with a graphical form for displaying, selecting, or entering information. For example: "What servers are up?" If you have had a conversation with MindTh previously, during which you informed him what you meant by "servers", and where those are located on the LAN or Internet, and how you expect those to be monitored such that it will know which have been "up" and which had some downtime -- MindTh may instantly show you a table or graph of those servers with a depiction that makes it instantly obvious to you how they've been performing.
+The VisuTest library expands your unit-testing capabilities to include real UX confirmation.
 
-Many of these questions cannot even be posed without having significant IT knowledge, but the intent is for, as much as possible, empowering the non-IT business professional to use MindTh freely, without unnecessary frustration with details. For example, let's say a server virtual-machine instance was bounced overnight to a different location. Heck - for that matter, what if they all got bounced (flood?) and this morning all IP addresses, and accessibility, has changed. But an IT staffer told MindTh at that time (that is, the instance of MindTh running on his laptop). MindTh has it's own, ultra-hardened secure cloud that saves it's knowledge in, so every instance within *your* organization shares in this. What that means is - MindTh already knows. You still get your report, gleaned in the appropriate way - fully exploiting the newer configuration.
+This does not rely upon walking the JavaScript DOM to confirm properties. It launches the UI of your application, looks at the screen, and confirms that a thing is present or that it's appearance is correct. It simulates the user clicking upon controls, making selections, entering text, hitting keyboard-keys.. you get the picture. VisuTest does what your test personnel have had to be doing up to this point. And the challenge has been to provide essentially the same intelligence in discerning pass from no-pass, that a human end-user employs.
 
-The objective of MindTh, is to simplify your day.
+##### Specific Functions
 
+* Confirm that, upon launching the program - the UI does in fact appear.
+* Confirm that there are no error messages being shown.
+* Test that a given widget (text label, text entry field, button, dropdown-list, image) is present.
+* Confirm that the text of a field expresses it's content correctly.
+  (this includes the semantic and syntactical aspect of the text, the language/culture, and aesthetic aspects)
+* See whether a given field or widget is incorrectly occluded by some other thing.
+* Judge the spacial sense of a UI: are the labels close enough to their widgets, do columns line up, etc.
+* When an error-message is shown, does it say what it needs to say? Confirm this without over-specifying the text.
+WHAT ELSE DO YOU NEED TO BE TESTED FOR?
 
 #### Implementation
 
-This is currently realized as an application program targeted toward the Windows, Linux, and OSX platforms. The source-code libraries primarily incorporate three programming languages: Java, C#, and F#. This is a work-in-progress at this point and not yet ready for deployment.
-
+This is currently realized as a suite of tools and code-libraries targeted to the Windows, Apple, and Linux platforms and for online projects. The source-code libraries primarily target these programming languages: JavaScript, Java, C#, and F#. 
 
 #### Status
 
-The desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2014-5-6) and are scheduled to be uploaded on May 23rd. The initial language is just English, and the tested platforms are initially just the current versions of the two major Linux variants, OSX, and Windows 7, 8, and 2012.
+This is a work-in-progress at this point and not yet ready for deployment. What is called for right now, is YOUR input. What would you like to see provided. What sort of integration strategy works for you. Etc.
+
+The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2019-09-25) and are scheduled to be uploaded on October 10th. The initial language is English only, and the tested platforms are initially only the current versions of the .NET Framework on Windows 10.
