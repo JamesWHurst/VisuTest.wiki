@@ -1,6 +1,6 @@
 ## Summary
 
-(Note: I here use "application" and "program" interchangeably, and also "UI" vs "UX" and "unit-test" vs "test")
+(Note: I here use "application" and "program" interchangeably, and also "UI"/"UX" and "unit-test"/"test")
 
 ### Motivation
 
@@ -9,7 +9,7 @@ The way to be assured of your forward progress on a software project is by runni
 To be effective, these tests should confirm every bit of your application's functionality that is important to it's success. That is - everything that is listed in your Requirements document. To be efficient, each unit-test should, ideally, test one thing. This way you can identify quickly what is not working simply by which unit-test stopped working.
 
 To work as planned, these tests should be easy to run, and ideally should run automatically. "Automatically" in the sense that
-1. There are no manual setup steps required. The unit-tests do their own setup and teardown.
+1. There are no manual setup steps required. The unit-tests do their own setup and tear-down.
 2. They are executed automatically everyday, or even with each check-in of the source-code.
 
 If certain of the unit-tests require manual effort to setup and run, then it will inevitably happen that someone will put it off. If this cannot be avoided, then separate your unit-tests into categories: the lightweight, automatic tests, and those which need to be manually run.
@@ -18,7 +18,7 @@ There is a further consideration - one which especially arises in the context of
 
 And this brings us to UI (User-Interface) tests. Historically these are done manually, and can be quite tedious. It is not rare that this effort burns up the bulk of a project's testing resources. Why? Because it's harder to automate.
 
-The objective of VisuTest, is to simplify your DevOps work by enabling more comprehensive UX unit-test design. It does not improve UI testing - it makes it possible. To my knowledge there is no other solution for this problem-space.
+The objective of VisuTest, is to simplify your DevOps work by enabling more comprehensive UX unit-test design. It does not just improve UI testing - it makes it _possible_. To my knowledge there is no other solution for this problem-space.
 
 
 ### What
@@ -41,15 +41,20 @@ This does not rely upon walking the JavaScript DOM to confirm properties. It lau
 
 WHAT ELSE DO YOU NEED TO BE TESTED FOR?
 
-Exclusion: If your UX includes a custom control or appearance that does not come under any of the standard categories in it's appearance or function - you're on your own.
+Exclusion: If your UX includes a custom control with behavior or appearance that does not match any of the standard categories of widget - you're on your own.
 
 
 #### Implementation
 
-This is currently realized as a suite of tools and code-libraries targeted to the Windows, Apple, and Linux platforms and for online projects. The source-code libraries primarily target these programming languages: JavaScript, Java, C#, and F#. 
+This is currently realized as a suite of tools and code-libraries targeted toward the Windows, Apple, and Linux desktop platforms and for online projects. The source-code libraries primarily target these programming languages: JavaScript, Java, C#, and F#. Swift, Kotlin are in the pipeline but lower in priority.
+
+To execute the UI tests, the kit and instructions speak to the use of virtual machines (VMware, Microsoft Hyper-V) and containers. You know ya gotta.
 
 #### Status
 
 This is a work-in-progress at this point and not yet ready for deployment. What is called for right now, is YOUR input. What would you like to see provided. What sort of integration strategy works for you. Etc.
 
 The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2019-09-25) and are scheduled to be uploaded on October 10th for an alpha-status version. The initial language is English only, and the tested platforms are initially only the current versions of the .NET Framework on Windows 10.
+
+
+James W. Hurst
