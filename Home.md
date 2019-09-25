@@ -1,5 +1,7 @@
 ## Summary
 
+(Note: I here use "application" and "program" interchangeably, and also "UI" vs "UX" and "unit-test" vs "test")
+
 ### Motivation
 
 The way to be assured of your forward progress on a software project is by running tests. Specifically, fully-automated unit-tests.
@@ -35,7 +37,12 @@ This does not rely upon walking the JavaScript DOM to confirm properties. It lau
 * See whether a given field or widget is incorrectly occluded by some other thing.
 * Judge the spacial sense of a UI: are the labels close enough to their widgets, do columns line up, etc.
 * When an error-message is shown, does it say what it needs to say? Confirm this without over-specifying the text.
+* After a user-interaction, how long does it take before your program reacts to it?
+
 WHAT ELSE DO YOU NEED TO BE TESTED FOR?
+
+Exclusion: If your UX includes a custom control or appearance that does not come under any of the standard categories in it's appearance or function - you're on your own.
+
 
 #### Implementation
 
@@ -45,4 +52,4 @@ This is currently realized as a suite of tools and code-libraries targeted to th
 
 This is a work-in-progress at this point and not yet ready for deployment. What is called for right now, is YOUR input. What would you like to see provided. What sort of integration strategy works for you. Etc.
 
-The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2019-09-25) and are scheduled to be uploaded on October 10th. The initial language is English only, and the tested platforms are initially only the current versions of the .NET Framework on Windows 10.
+The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2019-09-25) and are scheduled to be uploaded on October 10th for an alpha-status version. The initial language is English only, and the tested platforms are initially only the current versions of the .NET Framework on Windows 10.
