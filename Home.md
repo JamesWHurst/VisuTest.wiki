@@ -46,7 +46,7 @@ Exclusion: If your UX includes a custom control with behavior or appearance that
 
 #### Implementation
 
-This is currently realized as a suite of tools and code-libraries targeted toward the Windows, Apple, and Linux desktop platforms and for online projects. The source-code libraries primarily target these programming languages: JavaScript, Java, C#, and F#. Swift, Kotlin are in the pipeline but lower in priority.
+This is currently realized as a suite of tools and code-libraries targeted toward the Windows and Linux desktop platforms and for online projects (MacOS will have to wait until I get an iMac back on my desk). The source-code libraries primarily target these programming languages: JavaScript, Java, C#, and F#. Swift will come a bit later.
 
 To execute the UI tests, the kit and instructions speak to the use of virtual machines (VMware, Microsoft Hyper-V) and containers. You know ya gotta.
 
@@ -54,7 +54,9 @@ To execute the UI tests, the kit and instructions speak to the use of virtual ma
 
 This is a work-in-progress at this point and not yet ready for deployment. What is called for right now, is YOUR input. What would you like to see provided. What sort of integration strategy works for you. Etc.
 
-The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2019-09-25) and are scheduled to be uploaded on October 10th for an alpha-status version. The initial language is English only, and the tested platforms are initially only the current versions of the .NET Framework on Windows 10.
+The initial cut desktop-application source-code and the library binaries are undergoing a rework at this moment (as of 2020-01-30) and are scheduled to be uploaded on March 15th for an alpha-status version. The initial language is English only, and the tested platforms are initially going to be one of: the .NET Framework on Windows 10 implemented in WPF, Winforms, and UWP, and HTML/Javascript applications.
 
 
 James W. Hurst
+
+[My software-dev blog](https://www.JamesHurst.dev)
